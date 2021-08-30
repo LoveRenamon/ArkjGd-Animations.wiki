@@ -74,7 +74,8 @@ $surfaceprop "flesh"
 // "solid" é o valor padrão
 // "ladder" marca como escada
 $contents "solid"
-//$jointcontents "<bone>" "<content_type_1>" "<content_type_2>" "<content_type_3>" ... // é a versão que edita o osso/bone e todos os childens bone
+//$jointcontents "<bone>" "<content_type_1>" "<content_type_2>" "<content_type_3>" ...
+// é a versão que edita o osso/bone e todos os childens bone
 
 // limite de movimento dos olhos
 $maxeyedeflection $eyedeflection$
@@ -133,11 +134,13 @@ $model $Name$ $proportion$ {
 // Isso só serve para ditar o vetor da iluminação da boca se usando o Material com o shader "Teeth"
 	mouth 0 "mouth" $head$ 0 1 0
 
-// Desabilita o Hadware Morphs (expressões faciais genrenciadas pelo hardware)
-// São mais rápidas e precisam ser configuradas pelo Blender e exclusivas para DMX
+// Desabilita o Haedware Morphs (expressões faciais genrenciadas pelo hardware)
+// Apesar de Hardware Morphs serem mais rápidas, Precisam ser configuradas pelo Blender e são exclusivas para
+// o formato DMX
 	noautodmxrules
 
-// para adicionar expressões faciais avançadas, note que omitidos o "$" de "$include" (navegue pelo repositório para mais detalhes)
+// para adicionar expressões faciais avançadas, note que omitidos o "$" de "$include"
+// navegue pelo repositório para mais detalhes
 	include "includes/flex.qci"
 
 // controladores para movimentar os olhos (você deve mante-los se for usar "eyeball")
@@ -148,7 +151,9 @@ $model $Name$ $proportion$ {
 // $body é a forma mais simples de adicionar malhas e partes do modelo.
 $body "nome string" "file"
 
-// para multiplas mesh dentro de um grupo/slider use $bodygroup. Limite de 256 partes (8bits limit) para viewmodel hands (c_arms) e 4.294.967.296 (32bits limit) para worldmodel.
+// para multiplas mesh dentro de um grupo/slider use $bodygroup.
+// Limite de 256 partes (8bits limit) para viewmodel hands (c_arms)
+// 4.294.967.296 (32bits limit) para worldmodel.
 // Para calcular o limite multiplique todas as combinações, incluindo as em branco.
 
 $bodygroup "Nome do Grupo1" {
@@ -230,13 +235,15 @@ $ikchain "lhand" $handl$ knee .7 .7 -.1
 $ikchain "rfoot" $footr$ knee .7 -.7 0 radius 21 center 0 0 0
 $ikchain "lfoot" $footl$ knee .7 -.7 0 radius 21 center 0 0 0
 
-// Isso indica um valor do quanto a kinemática deve ser aplicada antes de qualquer animação, o primeiro valor é a posição e o segundo a rotação
+// Isso indica um valor do quanto a kinemática deve ser aplicada antes de qualquer animação,
+// o primeiro valor é a posição e o segundo a rotação
 $ikautoplaylock "rhand" .5 .01
 $ikautoplaylock "lhand" .5 .01
 $ikautoplaylock "rfoot" .5 .01
 $ikautoplaylock "lfoot" .5 .01
 
-// A "$sequence" abaixo é obrigatória, e está no "base.qci" porque deve vir depois das "$ikchain", e para evitar bugs no render do Gmod, com a proportion_trick no final (se suitável)
+// A "$sequence" abaixo é obrigatória, e está no "base.qci" porque deve vir depois das "$ikchain",
+// e para evitar bugs no render do Gmod, com a proportion_trick no final (se suitável)
 $sequence "ragdoll" {
 	mesh/$proportion$
 	activity "ACT_DIERAGDOLL" 1
@@ -277,6 +284,7 @@ $hbox 7 $toer$ -1 -1.50 -4.50 5 1.50 4.50 "right foot"
 $skipboneinbbox
 
 /* Jigglebones */
+include "includes/jigglebones.qci"
 
 /* Ragdoll / Collision model */
 $include "includes/physics.qci" // configurações do ragdoll
@@ -289,7 +297,8 @@ $lockdefinebones // limita existência dos bones (?)
 
 $animblocksize 32 // (?)
 
-// Indica que esses bones podem ter suas localização e rotação salvas para poupar espaço a custo de algo (será RAM, CPU ou GPU?)
+// Indica que esses bones podem ter suas localização e rotação salvas
+// para poupar espaço a custo de algo (será RAM, CPU ou GPU?)
 $BoneSaveFrame $spine$ rotation
 $BoneSaveFrame $stomach$ rotation
 $BoneSaveFrame $rib$ rotation
